@@ -19,8 +19,9 @@ describe("Ensure-TaggedBuild", () => {
 
         }
         const testRunner = new MockTestRunner(testPath);
+        testRunner.nodePath = process.execPath;
 
-        await testRunner.run();
+        await testRunner.runAsync();
         return testRunner;
     }
 
